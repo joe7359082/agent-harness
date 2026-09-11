@@ -15,7 +15,27 @@ namespace Taskboard.EntityFrameworkCore.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.6");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.AgentPreference", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AgentType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Enabled")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AgentType")
+                        .IsUnique();
+
+                    b.ToTable("AgentPreferences", (string)null);
+                });
 
             modelBuilder.Entity("Taskboard.Domain.Entities.AiChatEvent", b =>
                 {
@@ -472,6 +492,26 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .HasFilter("relation_type = 'parent'");
 
                     b.ToTable("TaskRelations", (string)null);
+                });
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.UserPreference", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("GitHubToken")
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Theme")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("UserPreferences", (string)null);
                 });
 
             modelBuilder.Entity("Taskboard.Domain.Entities.WorkflowNode", b =>
