@@ -43,6 +43,36 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.ToTable("AgentLogs", (string)null);
                 });
 
+            modelBuilder.Entity("Taskboard.Domain.Agents.AgentRun", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AgentType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("FinishedAt")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("IssueId")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("StartedAt")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("State")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IssueId");
+
+                    b.ToTable("AgentRuns", (string)null);
+                });
+
             modelBuilder.Entity("Taskboard.Domain.Entities.AgentPreference", b =>
                 {
                     b.Property<Guid>("Id")
