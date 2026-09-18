@@ -691,6 +691,47 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.ToTable("WorkflowWorkspaces", (string)null);
                 });
 
+            modelBuilder.Entity("Taskboard.Domain.Issues.IssueHistoryEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Detail")
+                        .HasMaxLength(512)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("From")
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("IssueId")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Kind")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("OccurredAt")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Repository")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("To")
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IssueId");
+
+                    b.ToTable("IssueHistoryEvents", (string)null);
+                });
+
             modelBuilder.Entity("Taskboard.Domain.Entities.AiChatEvent", b =>
                 {
                     b.HasOne("Taskboard.Domain.Entities.AiChatThread", null)
