@@ -255,24 +255,6 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.ToTable("UserPreferences", (string)null);
                 });
 
-            modelBuilder.Entity("Taskboard.Domain.Entities.WorkflowWorkspace", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasMaxLength(128)
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("UpdatedAt")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Workspace")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("WorkflowWorkspaces", (string)null);
-                });
-
             modelBuilder.Entity("Taskboard.Domain.Issues.IssueHistoryEvent", b =>
                 {
                     b.Property<Guid>("Id")
