@@ -452,6 +452,168 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.ToTable("ConfigurationOverrides", (string)null);
                 });
 
+            modelBuilder.Entity("Taskboard.Domain.Entities.Harness.ModelPriceRate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("CacheReadPer1M")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("CacheWritePer1M")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("InputPer1M")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ModelPattern")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("OutputPer1M")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Provider")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ModelPattern")
+                        .IsUnique();
+
+                    b.ToTable("ModelPriceRates", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000001"),
+                            CacheReadPer1M = 0.30m,
+                            CacheWritePer1M = 3.75m,
+                            InputPer1M = 3.00m,
+                            ModelPattern = "claude-3-7-sonnet",
+                            OutputPer1M = 15.00m,
+                            Provider = "anthropic"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000002"),
+                            CacheReadPer1M = 0.30m,
+                            CacheWritePer1M = 3.75m,
+                            InputPer1M = 3.00m,
+                            ModelPattern = "claude-sonnet-4",
+                            OutputPer1M = 15.00m,
+                            Provider = "anthropic"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000003"),
+                            CacheReadPer1M = 0.10m,
+                            CacheWritePer1M = 1.25m,
+                            InputPer1M = 1.00m,
+                            ModelPattern = "claude-haiku-4",
+                            OutputPer1M = 5.00m,
+                            Provider = "anthropic"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000004"),
+                            CacheReadPer1M = 1.50m,
+                            CacheWritePer1M = 18.75m,
+                            InputPer1M = 15.00m,
+                            ModelPattern = "claude-opus-4",
+                            OutputPer1M = 75.00m,
+                            Provider = "anthropic"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000005"),
+                            CacheReadPer1M = 0.125m,
+                            CacheWritePer1M = 1.25m,
+                            InputPer1M = 1.25m,
+                            ModelPattern = "gpt-5",
+                            OutputPer1M = 10.00m,
+                            Provider = "openai"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000006"),
+                            CacheReadPer1M = 0.025m,
+                            CacheWritePer1M = 0.25m,
+                            InputPer1M = 0.25m,
+                            ModelPattern = "gpt-5-mini",
+                            OutputPer1M = 2.00m,
+                            Provider = "openai"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000007"),
+                            CacheReadPer1M = 0.50m,
+                            CacheWritePer1M = 2.00m,
+                            InputPer1M = 2.00m,
+                            ModelPattern = "gpt-4.1",
+                            OutputPer1M = 8.00m,
+                            Provider = "openai"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000008"),
+                            CacheReadPer1M = 0.07m,
+                            CacheWritePer1M = 0.27m,
+                            InputPer1M = 0.27m,
+                            ModelPattern = "deepseek-chat",
+                            OutputPer1M = 1.10m,
+                            Provider = "deepseek"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000009"),
+                            CacheReadPer1M = 0.14m,
+                            CacheWritePer1M = 0.55m,
+                            InputPer1M = 0.55m,
+                            ModelPattern = "deepseek-reasoner",
+                            OutputPer1M = 2.19m,
+                            Provider = "deepseek"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000010"),
+                            CacheReadPer1M = 0.125m,
+                            CacheWritePer1M = 1.25m,
+                            InputPer1M = 1.25m,
+                            ModelPattern = "gemini-2.5-pro",
+                            OutputPer1M = 10.00m,
+                            Provider = "google"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000011"),
+                            CacheReadPer1M = 0.03m,
+                            CacheWritePer1M = 0.30m,
+                            InputPer1M = 0.30m,
+                            ModelPattern = "gemini-2.5-flash",
+                            OutputPer1M = 2.50m,
+                            Provider = "google"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000012"),
+                            CacheReadPer1M = 0.30m,
+                            CacheWritePer1M = 3.75m,
+                            InputPer1M = 3.00m,
+                            ModelPattern = "*",
+                            OutputPer1M = 15.00m,
+                            Provider = "*"
+                        });
+                });
+
             modelBuilder.Entity("Taskboard.Domain.Entities.Harness.PipelineExecution", b =>
                 {
                     b.Property<string>("Id")
@@ -461,6 +623,10 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<string>("BaseBranch")
                         .IsRequired()
                         .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("BudgetCapUsd")
+                        .HasPrecision(18, 6)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("CompletedAtUtc")
@@ -639,6 +805,64 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.HasIndex("RepositoryFullName");
 
                     b.ToTable("ProjectMemoryItems", (string)null);
+                });
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.Harness.RunCostMetric", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AgentType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("BudgetCapUsd")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("CacheReadTokens")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("CacheWriteTokens")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("CostUsd")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("InputTokens")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ModelName")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("OutputTokens")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("RecordedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RunId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("StageKey")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecordedAtUtc");
+
+                    b.HasIndex("RunId");
+
+                    b.HasIndex("AgentType", "ModelName");
+
+                    b.ToTable("RunCostMetrics", (string)null);
                 });
 
             modelBuilder.Entity("Taskboard.Domain.Entities.Harness.VerificationReport", b =>
