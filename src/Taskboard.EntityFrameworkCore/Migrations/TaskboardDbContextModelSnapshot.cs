@@ -243,6 +243,10 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .HasMaxLength(128)
                         .HasColumnType("TEXT");
 
+                    b.Property<decimal>("CostUsd")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Day")
                         .IsRequired()
                         .HasMaxLength(10)
@@ -363,6 +367,10 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("CostUsd")
+                        .HasPrecision(18, 6)
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("EndedAtUtc")
@@ -611,6 +619,96 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                             ModelPattern = "*",
                             OutputPer1M = 15.00m,
                             Provider = "*"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000013"),
+                            CacheReadPer1M = 0m,
+                            CacheWritePer1M = 0m,
+                            InputPer1M = 0m,
+                            ModelPattern = "free-stack",
+                            OutputPer1M = 0m,
+                            Provider = "omniroute"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000014"),
+                            CacheReadPer1M = 0m,
+                            CacheWritePer1M = 0m,
+                            InputPer1M = 0m,
+                            ModelPattern = "auto/best-free",
+                            OutputPer1M = 0m,
+                            Provider = "omniroute"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000015"),
+                            CacheReadPer1M = 0.30m,
+                            CacheWritePer1M = 3.75m,
+                            InputPer1M = 3.00m,
+                            ModelPattern = "auto/best-coding",
+                            OutputPer1M = 15.00m,
+                            Provider = "omniroute"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000016"),
+                            CacheReadPer1M = 1.50m,
+                            CacheWritePer1M = 18.75m,
+                            InputPer1M = 15.00m,
+                            ModelPattern = "Opus",
+                            OutputPer1M = 75.00m,
+                            Provider = "omniroute"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000017"),
+                            CacheReadPer1M = 0.07m,
+                            CacheWritePer1M = 0.27m,
+                            InputPer1M = 0.27m,
+                            ModelPattern = "DeepSeek",
+                            OutputPer1M = 1.10m,
+                            Provider = "omniroute"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000018"),
+                            CacheReadPer1M = 0m,
+                            CacheWritePer1M = 0m,
+                            InputPer1M = 0m,
+                            ModelPattern = "mimo-v2.5-free",
+                            OutputPer1M = 0m,
+                            Provider = "opencode"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000019"),
+                            CacheReadPer1M = 0m,
+                            CacheWritePer1M = 0m,
+                            InputPer1M = 0m,
+                            ModelPattern = "hy3-free",
+                            OutputPer1M = 0m,
+                            Provider = "opencode"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000020"),
+                            CacheReadPer1M = 0m,
+                            CacheWritePer1M = 0m,
+                            InputPer1M = 0m,
+                            ModelPattern = "muse-spark-1.2-contributor-free",
+                            OutputPer1M = 0m,
+                            Provider = "opencode"
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000021"),
+                            CacheReadPer1M = 0.03m,
+                            CacheWritePer1M = 0.30m,
+                            InputPer1M = 0.30m,
+                            ModelPattern = "gemini-3.8-flash",
+                            OutputPer1M = 2.50m,
+                            Provider = "google"
                         });
                 });
 
