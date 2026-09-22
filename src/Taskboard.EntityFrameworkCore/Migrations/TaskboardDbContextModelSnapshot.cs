@@ -360,6 +360,9 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<long>("TokensCached")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("TokensEstimated")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long>("TokensInput")
                         .HasColumnType("INTEGER");
 
@@ -499,6 +502,9 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<long?>("TokensCached")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("TokensEstimated")
                         .HasColumnType("INTEGER");
 
                     b.Property<long?>("TokensInput")
