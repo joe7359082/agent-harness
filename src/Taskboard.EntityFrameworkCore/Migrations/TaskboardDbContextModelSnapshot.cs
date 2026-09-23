@@ -834,6 +834,10 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<DateTime>("CreatedAtUtc")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("FailureReason")
+                        .HasMaxLength(2048)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("InitialPrompt")
                         .IsRequired()
                         .HasMaxLength(16384)
@@ -897,6 +901,9 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<int>("Attempts")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("AutoRetryCount")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime?>("CompletedAtUtc")
                         .HasColumnType("TEXT");
 
@@ -931,6 +938,9 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("NextAutoRetryAtUtc")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Role")
