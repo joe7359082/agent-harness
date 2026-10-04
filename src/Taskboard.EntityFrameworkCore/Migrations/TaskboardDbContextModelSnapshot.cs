@@ -870,6 +870,11 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<DateTime?>("FinishedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime?>("LastHeartbeatAt")
                         .HasColumnType("TEXT");
 
