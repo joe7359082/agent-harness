@@ -613,6 +613,63 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.ToTable("ChatConversations", (string)null);
                 });
 
+            modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatJob", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Command")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ConversationId")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Error")
+                        .HasMaxLength(1024)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("ExitCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OutputPath")
+                        .HasMaxLength(512)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("Pid")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("RunId")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("StartedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("ConversationId", "CreatedAt");
+
+                    b.ToTable("ChatJobs", (string)null);
+                });
+
             modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatMessage", b =>
                 {
                     b.Property<string>("Id")
@@ -929,6 +986,61 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.HasIndex("RunId");
 
                     b.ToTable("ChatRunDeliverables", (string)null);
+                });
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatSchedule", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ConversationId")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CronExpression")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("LastDeliveredAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("NextFireAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Prompt")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TimeZoneId")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConversationId");
+
+                    b.HasIndex("Active", "NextFireAtUtc");
+
+                    b.ToTable("ChatSchedules", (string)null);
                 });
 
             modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatSteer", b =>
@@ -2096,6 +2208,15 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatJob", b =>
+                {
+                    b.HasOne("Taskboard.Domain.Entities.Chat.ChatConversation", null)
+                        .WithMany()
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatMessage", b =>
                 {
                     b.HasOne("Taskboard.Domain.Entities.Chat.ChatConversation", null)
@@ -2124,6 +2245,15 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                 });
 
             modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatRunDeliverable", b =>
+                {
+                    b.HasOne("Taskboard.Domain.Entities.Chat.ChatConversation", null)
+                        .WithMany()
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatSchedule", b =>
                 {
                     b.HasOne("Taskboard.Domain.Entities.Chat.ChatConversation", null)
                         .WithMany()
