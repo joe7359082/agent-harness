@@ -496,6 +496,14 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ForkedAtMessageId")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ForkedFromConversationId")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Model")
                         .IsRequired()
                         .HasMaxLength(128)
@@ -543,6 +551,8 @@ namespace Taskboard.EntityFrameworkCore.Migrations
 
                     b.HasIndex("ArchivedAt");
 
+                    b.HasIndex("ForkedFromConversationId");
+
                     b.HasIndex("UpdatedAt");
 
                     b.ToTable("ChatConversations", (string)null);
@@ -564,6 +574,10 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ForkedFromMessageId")
+                        .HasMaxLength(128)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ImagePath")
@@ -763,6 +777,41 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.HasIndex("ConversationId", "Status");
 
                     b.ToTable("ChatRuns", (string)null);
+                });
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatSteer", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ClaimedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ConversationId")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RunId")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConversationId");
+
+                    b.HasIndex("RunId", "ClaimedAt");
+
+                    b.ToTable("ChatSteers", (string)null);
                 });
 
             modelBuilder.Entity("Taskboard.Domain.Entities.CliMetrics.CliDailyUsageAggregate", b =>
@@ -1893,6 +1942,15 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                 });
 
             modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatRun", b =>
+                {
+                    b.HasOne("Taskboard.Domain.Entities.Chat.ChatConversation", null)
+                        .WithMany()
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatSteer", b =>
                 {
                     b.HasOne("Taskboard.Domain.Entities.Chat.ChatConversation", null)
                         .WithMany()
