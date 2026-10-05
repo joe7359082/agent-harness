@@ -570,6 +570,13 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .HasMaxLength(512)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("normal");
+
                     b.Property<string>("Model")
                         .HasMaxLength(128)
                         .HasColumnType("TEXT");
@@ -580,6 +587,10 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<string>("Role")
                         .IsRequired()
                         .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SupersedesUntilMessageId")
+                        .HasMaxLength(128)
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("TokensIn")
@@ -692,6 +703,14 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<string>("Id")
                         .HasMaxLength(128)
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("CompactionCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasDefaultValue(0);
+
+                    b.Property<int?>("ContextTokensLimit")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ConversationId")
                         .IsRequired()
