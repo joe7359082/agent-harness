@@ -417,6 +417,9 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<string>("AgentModel")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("ArchivedAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
@@ -452,6 +455,8 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ArchivedAt");
 
                     b.HasIndex("UpdatedAt");
 
@@ -552,6 +557,65 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .IsUnique();
 
                     b.ToTable("ChatProviders", (string)null);
+                });
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatRun", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ConversationId")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Error")
+                        .HasMaxLength(1024)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("FinishedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PartialContent")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PartialReasoning")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("StartedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("TokensIn")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("TokensOut")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TriggerMessageId")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedAt");
+
+                    b.HasIndex("ConversationId", "Status");
+
+                    b.ToTable("ChatRuns", (string)null);
                 });
 
             modelBuilder.Entity("Taskboard.Domain.Entities.CliMetrics.CliDailyUsageAggregate", b =>
@@ -1667,6 +1731,15 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                 {
                     b.HasOne("Taskboard.Domain.Entities.Chat.ChatConversation", null)
                         .WithMany("Messages")
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Taskboard.Domain.Entities.Chat.ChatRun", b =>
+                {
+                    b.HasOne("Taskboard.Domain.Entities.Chat.ChatConversation", null)
+                        .WithMany()
                         .HasForeignKey("ConversationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
