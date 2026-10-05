@@ -413,7 +413,7 @@ namespace Taskboard.EntityFrameworkCore.Migrations
 
                     b.Property<string>("ArgumentsPreview")
                         .IsRequired()
-                        .HasMaxLength(2000)
+                        .HasMaxLength(16000)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("ConversationId")
@@ -431,6 +431,13 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<string>("Decision")
                         .HasMaxLength(1024)
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("tool-call");
 
                     b.Property<DateTime>("RequestedAt")
                         .HasColumnType("TEXT");
@@ -498,6 +505,13 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .IsRequired()
                         .HasMaxLength(16)
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("PlanMode")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(8)
+                        .HasColumnType("TEXT")
+                        .HasDefaultValue("off");
 
                     b.Property<Guid>("ProviderId")
                         .HasColumnType("TEXT");
