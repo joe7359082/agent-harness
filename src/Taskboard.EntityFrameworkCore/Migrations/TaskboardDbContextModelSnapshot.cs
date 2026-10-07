@@ -584,6 +584,10 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                         .HasColumnType("TEXT")
                         .HasDefaultValue("off");
 
+                    b.Property<string>("PreviewUrl")
+                        .HasMaxLength(512)
+                        .HasColumnType("TEXT");
+
                     b.Property<Guid>("ProviderId")
                         .HasColumnType("TEXT");
 
