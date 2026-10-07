@@ -908,6 +908,9 @@ namespace Taskboard.EntityFrameworkCore.Migrations
                     b.Property<string>("PartialReasoning")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("PausedAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime?>("StartedAt")
                         .HasColumnType("TEXT");
 
