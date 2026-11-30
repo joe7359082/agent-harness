@@ -36,7 +36,7 @@
     <PackageVersion Include="bunit" Version="2.13.3" />
     <PackageVersion Include="Octokit" Version="14.0.0" />
     <PackageVersion Include="Tomlyn" Version="2.10.1" />
-    <PackageVersion Include="Blazor.Bootstrap" Version="4.0.0" />
+    <PackageVersion Include="Blazor.Bootstrap" Version="4.1.0" />
     <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.14" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="10.0.14" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.Authorization" Version="10.0.14" />
